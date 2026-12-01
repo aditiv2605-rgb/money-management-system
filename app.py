@@ -93,7 +93,29 @@ div[data-testid="stForm"] {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(67, 97, 238, .13);
 }
+/* Solid colourful dashboard cards */
+div[data-testid="stMetric"] {
+    background: linear-gradient(135deg, #fff0f5, #e6f0ff) !important;
+    border: 1px solid #d6c5ff !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    opacity: 1 !important;
+    box-shadow: 0 4px 12px rgba(50, 80, 150, 0.12) !important;
+}
 
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] [data-testid="stMetricValue"],
+div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+    color: #243b63 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stPlotlyChart"] {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
