@@ -206,21 +206,6 @@ def ensure_data_access():
 
 ensure_data_access()
 
-# -------------------- ACCESS CONTROL --------------------
-shared_password = get_secret("APP_PASSWORD", "app.password", default="")
-if shared_password and not st.session_state.get("authenticated", False):
-    st.title("🔐 My Finance")
-    st.caption("Enter the shared access password to open the dashboard.")
-    with st.form("login_form"):
-        entered = st.text_input("Shared password", type="password")
-        login = st.form_submit_button("Unlock")
-    if login:
-        if entered == shared_password:
-            st.session_state.authenticated = True
-            st.rerun()
-        else:
-            st.error("Incorrect password.")
-    st.stop()
 
 # -------------------- DATA --------------------
 df = load_transactions()
@@ -264,10 +249,7 @@ page = st.sidebar.radio("Navigation", pages)
 st.sidebar.markdown("---")
 st.sidebar.metric("Overall Balance", money(balance))
 st.sidebar.caption(f"Today: {today.strftime('%d %B %Y')}")
-if shared_password:
-    if st.sidebar.button("Lock application"):
-        st.session_state.authenticated = False
-        st.rerun()
+
 
 # -------------------- DASHBOARD --------------------
 if page == "Dashboard":
@@ -715,8 +697,7 @@ elif page == "Settings":
     st.write("**Application:** My Finance – Money Management System")
     st.write("**Database:** Supabase online database")
     st.write("**Currency:** Indian Rupee (₹)")
-    st.write("**Shared access:** " + ("Password enabled" if shared_password else "No app password configured"))
-    st.info("To enable a shared password, add APP_PASSWORD to .streamlit/secrets.toml. Keep the secrets file private.")
+    st.markdown("**Shared access:** Public — no login or password required.")
     st.subheader("Data export")
     if not df.empty:
         export_df = df.drop(columns=["month", "year", "month_label"], errors="ignore")
