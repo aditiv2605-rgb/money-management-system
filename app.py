@@ -44,6 +44,23 @@ div[data-testid="stForm"] {
     border: 1px solid #E2E8F0;
 }
 .small-muted { color: #64748B; font-size: .88rem; }
+/* Fix sidebar text visibility */
+[data-testid="stSidebar"] {
+    background: #EAF0FA !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: #263238 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+    color: #263238 !important;
+    opacity: 1 !important;
+}
 
 /* Dashboard colour-cycle effect */
 @keyframes dashboardColourCycle {
