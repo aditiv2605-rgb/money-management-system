@@ -138,7 +138,19 @@ st.markdown("""
 .stApp button[kind="primary"] p {
     color: white !important;
 }
+/* Make form labels visible */
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p {
+    color: #202938 !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
 
+/* Make buttons visible */
+.stApp button {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 </style>
