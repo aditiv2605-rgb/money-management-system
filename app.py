@@ -116,6 +116,31 @@ div[data-testid="stPlotlyChart"] {
     padding: 12px !important;
     opacity: 1 !important;
 }
+st.markdown("""
+<style>
+
+# YOUR EXISTING CSS — KEEP IT
+
+# NEW CSS — PASTE HERE
+.stApp label,
+.stApp [data-testid="stWidgetLabel"] p {
+    color: #202938 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+.stApp button[kind="primary"] {
+    background-color: #2563EB !important;
+    color: white !important;
+    opacity: 1 !important;
+}
+
+.stApp button[kind="primary"] p {
+    color: white !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 </style>
 """, unsafe_allow_html=True)
 
